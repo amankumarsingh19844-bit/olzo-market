@@ -1,1 +1,1095 @@
-public/index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OLZO — Buy &amp; Sell Verified Deals</title>
+  <style>
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --accent: #f59e0b;
+      --dark: #0f172a;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --danger: #e11d48;
+      --whatsapp: #16a34a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .brand-logo {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 900;
+      font-size: 22px;
+      padding: 5px 12px;
+      border-radius: 10px;
+      letter-spacing: 1px;
+    }
+    .search-group {
+      flex: 1;
+      min-width: 240px;
+      display: flex;
+      gap: 8px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(13,148,136,0.15); }
+    .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-sell { background: var(--accent); color: #fff; }
+    .btn-sell:hover { background: #d97706; }
+    .btn-dealer { background: #f0fdfa; color: var(--primary-dark); border: 1px solid #99f6e4; }
+    .btn-admin { background: var(--dark); color: #fff; }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; padding: 11px; font-size: 14px; }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 16px;
+      flex: 1;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f766e, #134e4a);
+      color: #fff;
+      padding: 22px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .hero h1 { font-size: 22px; font-weight: 800; }
+    .hero p { font-size: 13px; color: #ccfbf1; margin-top: 4px; }
+
+    .filter-section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+    .filter-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; }
+    .location-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .city-entry-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 210px;
+      max-width: 280px;
+    }
+    .city-entry-input {
+      width: 100%;
+      padding: 8px 30px 8px 12px;
+      border: 1.5px solid var(--primary);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      background: #f0fdfa;
+    }
+    .city-clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      font-size: 14px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .location-block {
+      margin-bottom: 26px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .location-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .location-title { font-size: 18px; font-weight: 800; color: var(--dark); }
+    .location-count { font-size: 12px; font-weight: 700; background: #ccfbf1; color: #0f766e; padding: 4px 10px; border-radius: 999px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.06); }
+    .card-img-wrap { position: relative; height: 175px; background: #f1f5f9; }
+    .card-img { width: 100%; height: 100%; object-fit: cover; }
+    .badge-discount {
+      position: absolute; top: 10px; left: 10px;
+      background: var(--danger); color: #fff;
+      font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
+    }
+    .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .card-price-row { display: flex; align-items: baseline; gap: 8px; }
+    .card-price { font-size: 20px; font-weight: 900; color: var(--dark); }
+    .card-old-price { font-size: 12px; color: #94a3b8; text-decoration: line-through; }
+    .card-title { font-size: 15px; font-weight: 700; color: var(--text); margin-top: 4px; }
+
+    .modal {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.6);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 60;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 480px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-close { background: none; border: none; font-size: 26px; cursor: pointer; color: var(--muted); line-height: 1; }
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+    .form-control {
+      width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1;
+      border-radius: 9px; font-size: 14px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .dealer-box {
+      background: #f0fdfa;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .dealer-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .dealer-mini-photo {
+      width: 58px; height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 20px; flex-shrink: 0;
+    }
+    .dealer-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-call { background: var(--primary); color: #fff; }
+    .btn-wa { background: var(--whatsapp); color: #fff; }
+    .btn-mail { background: #2563eb; color: #fff; grid-column: span 2; }
+
+    .hidden { display: none !important; }
+    .admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .stat-card { background: #fff; border: 1px solid var(--border); padding: 14px; border-radius: 12px; }
+    .admin-tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border); margin-bottom: 16px; overflow-x: auto; }
+    .admin-tab {
+      background: none; border: none; border-bottom: 3px solid transparent;
+      padding: 10px 14px; font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap;
+    }
+    .admin-tab.active { color: var(--primary-dark); border-bottom-color: var(--primary); }
+    .admin-item {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; margin-bottom: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px;
+    }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 90;
+      background: var(--dark); color: #fff; padding: 12px 18px;
+      border-radius: 12px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+      .search-group { min-width: 100%; order: 3; }
+      .hero h1 { font-size: 18px; }
+      .city-entry-wrap { max-width: 100%; min-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand" onclick="switchView('store')">
+        <div class="brand-logo">OLZO</div>
+      </div>
+
+      <div class="search-group">
+        <input id="searchItem" class="search-input" type="text" placeholder="Search item (e.g., iPhone, Bike, Laptop)..." oninput="renderStore()" />
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn btn-dealer" onclick="openDealerOnlyModal()">Dealer Contact</button>
+        <button class="btn btn-sell" onclick="openModal('sellModal')">+ Sell Product</button>
+        <button class="btn btn-admin" onclick="openDealerAuth()">Dealer Panel</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="storeView" class="container">
+    <div class="hero">
+      <div>
+        <h1>Verified Local Deals — Direct Through Our Dealer</h1>
+        <p>Select <strong>Patna</strong>, <strong>Siwan</strong>, <strong>Greater Noida</strong> or enter your city name to see all items available there.</p>
+      </div>
+      <button class="btn" style="background:#fff;color:#0f766e;" onclick="openModal('sellModal')">+ Sell Your Item</button>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-label">Select or Enter Your City Name</div>
+      <div class="location-bar">
+        <div class="city-entry-wrap">
+          <input id="searchLocation" class="city-entry-input" type="text" placeholder="Enter your city name..." oninput="onCityInput()" />
+          <button id="clearCityBtn" class="city-clear-btn hidden" onclick="clearCityFilter()" title="Clear city">✕</button>
+        </div>
+        <div id="locationPills" class="pills"></div>
+      </div>
+
+      <div class="filter-label">Category</div>
+      <div id="categoryPills" class="pills"></div>
+    </div>
+
+    <div id="locationBlocks"></div>
+  </main>
+
+  <section id="adminView" class="container hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <div>
+        <h2 style="font-size:22px;font-weight:800;">Dealer Panel (2FA Verified)</h2>
+        <p style="font-size:13px;color:var(--muted);">Approve listings, set final price &amp; discount, view leads &amp; update mini photo.</p>
+      </div>
+      <button class="btn btn-dealer" onclick="switchView('store')">← Back to Marketplace</button>
+    </div>
+
+    <div id="adminStats" class="admin-stats"></div>
+
+    <div class="admin-tabs">
+      <button id="tab-pending" class="admin-tab active" onclick="setAdminTab('pending')">Pending Approval</button>
+      <button id="tab-live" class="admin-tab" onclick="setAdminTab('live')">Live &amp; Sold Items</button>
+      <button id="tab-leads" class="admin-tab" onclick="setAdminTab('leads')">Buyer Inquiries</button>
+      <button id="tab-settings" class="admin-tab" onclick="setAdminTab('settings')">Dealer Profile &amp; Mini Photo</button>
+    </div>
+
+    <div id="adminContent"></div>
+  </section>
+
+  <!-- SELL PRODUCT MODAL -->
+  <div id="sellModal" class="modal" onclick="if(event.target===this)closeModal('sellModal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Sell Your Product</h3>
+        <button class="modal-close" onclick="closeModal('sellModal')">&times;</button>
+      </div>
+      <p style="font-size:12px;color:#92400e;background:#fef3c7;padding:10px;border-radius:10px;margin-bottom:12px;">
+        Your product goes live after our Dealer verifies it and sets the final price. Your contact number stays private with the Dealer.
+      </p>
+      <form id="sellForm" onsubmit="submitProduct(event)">
+        <div class="form-group">
+          <label class="form-label">Product Name *</label>
+          <input id="sellTitle" required class="form-control" placeholder="e.g., Samsung Galaxy S23" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Category *</label>
+            <select id="sellCategory" class="form-control">
+              <option>Mobiles</option><option>Electronics</option><option>Vehicles</option>
+              <option>Furniture</option><option>Fashion</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Condition *</label>
+            <select id="sellCondition" class="form-control">
+              <option>Like New</option><option>Good</option><option>Fair</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Your Lowest Price (₹) *</label>
+            <input id="sellMinPrice" type="number" min="1" required class="form-control" placeholder="15000" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Location / City *</label>
+            <select id="sellCitySelect" class="form-control" onchange="toggleCustomCity()">
+              <option value="Patna">Patna</option>
+              <option value="Siwan">Siwan</option>
+              <option value="Greater Noida">Greater Noida</option>
+              <option value="OTHER">Enter your city name...</option>
+            </select>
+          </div>
+        </div>
+        <div id="customCityGroup" class="form-group hidden">
+          <label class="form-label">Enter Your City Name *</label>
+          <input id="sellCustomCity" class="form-control" placeholder="Type your city name..." />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Upload Photo</label>
+            <input type="file" accept="image/*" class="form-control" onchange="resizePhoto(event, 'product')" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Or Image URL</label>
+            <input id="sellImage" type="url" class="form-control" placeholder="https://..." />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Product Details *</label>
+          <textarea id="sellDesc" rows="2" required class="form-control" placeholder="Age, condition, accessories..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Your Name *</label>
+            <input id="sellerName" required class="form-control" placeholder="Full Name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Contact No. *</label>
+            <input id="sellerPhone" type="tel" required class="form-control" placeholder="10-digit mobile" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit Product for Approval</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- BUY / DEALER CONTACT MODAL -->
+  <div id="buyModal" class="modal" onclick="if(event.target===this)closeModal('buyModal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Dealer Contact &amp; Buy</h3>
+        <button class="modal-close" onclick="closeModal('buyModal')">&times;</button>
+      </div>
+      <div id="buyProductSummary" style="background:#f1f5f9;padding:12px;border-radius:12px;margin-bottom:14px;"></div>
+      <div id="dealerBox" class="dealer-box"></div>
+
+      <form id="buyForm" onsubmit="submitInquiry(event)">
+        <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px;">OR LEAVE YOUR NUMBER FOR CALLBACK</div>
+        <input type="hidden" id="buyProductId" />
+        <div class="form-group"><input id="buyerName" required class="form-control" placeholder="Your Name *" /></div>
+        <div class="form-group"><input id="buyerPhone" type="tel" required class="form-control" placeholder="Your Contact No. *" /></div>
+        <div class="form-group"><textarea id="buyerMsg" rows="2" class="form-control" placeholder="Message..."></textarea></div>
+        <button type="submit" class="btn btn-primary" style="background:var(--dark);">Send Callback Request</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2-STEP VERIFICATION MODAL -->
+  <div id="authModal" class="modal" onclick="if(event.target===this)closeModal('authModal')">
+    <div class="modal-box" style="max-width:400px;">
+      <div class="modal-head">
+        <h3>2-Step Dealer Verification</h3>
+        <button class="modal-close" onclick="closeModal('authModal')">&times;</button>
+      </div>
+
+      <div id="step1Box">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+          <strong>Step 1 of 2:</strong> Enter registered Dealer Contact No. to receive OTP.
+        </p>
+        <div class="form-group">
+          <label class="form-label">Dealer Contact Number</label>
+          <input id="authPhone" type="tel" class="form-control" placeholder="e.g., 9876543210" />
+        </div>
+        <button class="btn btn-primary" onclick="sendDealerOtp()">Send OTP</button>
+
+        <div id="otpEntryBox" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+          <div id="demoOtpAlert" class="hidden" style="background:#fef3c7;color:#92400e;font-size:12px;padding:8px;border-radius:8px;margin-bottom:10px;font-weight:700;"></div>
+          <div class="form-group">
+            <label class="form-label">Enter 6-Digit OTP</label>
+            <input id="authOtp" type="text" maxlength="6" class="form-control" placeholder="6-digit OTP" />
+          </div>
+          <button class="btn btn-primary" style="background:var(--dark);" onclick="goToStep2()">Verify OTP → Next Step</button>
+        </div>
+      </div>
+
+      <div id="step2Box" class="hidden">
+        <p style="font-size:13px;color:#0f766e;margin-bottom:12px;font-weight:700;">
+          ✓ OTP Checked! Step 2 of 2: Enter Dealer Security PIN.
+        </p>
+        <div class="form-group">
+          <label class="form-label">Dealer PIN (Default: 1234)</label>
+          <input id="authPin" type="password" class="form-control" placeholder="Enter PIN" />
+        </div>
+        <button class="btn btn-primary" onclick="verifyFull2FA()">Unlock Dealer Panel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const FEATURED_CITIES = ["Patna", "Siwan", "Greater Noida"];
+    const CATEGORIES = ["All", "Mobiles", "Electronics", "Vehicles", "Furniture", "Fashion", "Other"];
+
+    let activeCity = "";
+    let activeCat = "All";
+    let activeAdminTab = "pending";
+    let useBackend = false;
+    let adminToken = "";
+    let uploadedProductImg = "";
+    let uploadedDealerPhoto = "";
+    let localOtpCode = "";
+
+    let dealerInfo = {
+      name: "Aman Kumar Singh",
+      phone: "+91 9876543210",
+      whatsapp: "919876543210",
+      email: "amankumarsingh19844@gmail.com",
+      city: "Patna",
+      photo: ""
+    };
+    let publicProducts = [];
+    let adminDB = null;
+
+    const LOCAL_KEY = "olzo_2fa_v4";
+    function getLocalDB() {
+      const raw = localStorage.getItem(LOCAL_KEY);
+      if (raw) return JSON.parse(raw);
+      const seed = {
+        dealer: { ...dealerInfo, pin: "1234" },
+        products: [
+          { id:"p1", title:"iPhone 13 (128GB)", category:"Mobiles", condition:"Like New", city:"Patna", desc:"91% battery health, box available.", image:"https://images.unsplash.com/photo-1632661674596-df8be070a5c5?auto=format&fit=crop&w=600&q=80", sellerMinPrice:30000, sellerName:"Rahul Kumar", sellerPhone:"9876500001", decidedValue:38000, discountPercent:10, finalPrice:34200, status:"approved" },
+          { id:"p2", title:"Honda Activa 6G (2023)", category:"Vehicles", condition:"Good", city:"Patna", desc:"Single owner, 8500 km.", image:"https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80", sellerMinPrice:52000, sellerName:"Suman Jha", sellerPhone:"9876500002", decidedValue:64000, discountPercent:8, finalPrice:58880, status:"approved" },
+          { id:"p3", title:"Dell Inspiron 15 Laptop", category:"Electronics", condition:"Like New", city:"Siwan", desc:"i5, 16GB RAM, 512GB SSD.", image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=80", sellerMinPrice:28000, sellerName:"Vikash Tiwari", sellerPhone:"9876500003", decidedValue:35000, discountPercent:10, finalPrice:31500, status:"approved" },
+          { id:"p4", title:"Wooden Study Table", category:"Furniture", condition:"Like New", city:"Siwan", desc:"Solid wood.", image:"https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=600&q=80", sellerMinPrice:4500, sellerName:"Neha Singh", sellerPhone:"9876500004", decidedValue:6500, discountPercent:15, finalPrice:5525, status:"approved" },
+          { id:"p5", title:"LG Double Door Fridge (260L)", category:"Electronics", condition:"Good", city:"Greater Noida", desc:"Frost free, inverter model.", image:"https://images.unsplash.com/photo-1584568694244-14fbdf8dadb3?auto=format&fit=crop&w=600&q=80", sellerMinPrice:12000, sellerName:"Ankit Verma", sellerPhone:"9876500005", decidedValue:16000, discountPercent:12, finalPrice:14080, status:"approved" },
+          { id:"p6", title:"Sony WH-1000XM5", category:"Electronics", condition:"Like New", city:"Patna", desc:"6 months old.", image:"https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=600&q=80", sellerMinPrice:16000, sellerName:"Priya Nair", sellerPhone:"9911223344", decidedValue:null, discountPercent:0, finalPrice:null, status:"pending" }
+        ],
+        leads: []
+      };
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(seed));
+      return seed;
+    }
+    function saveLocalDB(db) { localStorage.setItem(LOCAL_KEY, JSON.stringify(db)); }
+
+    function esc(s) {
+      return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+    }
+    function inr(n) { return "₹" + Number(n || 0).toLocaleString("en-IN"); }
+    function titleCity(c) { return String(c||"").trim().toLowerCase().replace(/\b\w/g, x => x.toUpperCase()) || "Patna"; }
+    function digits10(p) { return String(p||"").replace(/\D/g, "").slice(-10); }
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 3200);
+    }
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    async function initApp() {
+      try {
+        const dRes = await fetch("/api/dealer");
+        if (!dRes.ok) throw new Error();
+        useBackend = true;
+        dealerInfo = await dRes.json();
+        publicProducts = await (await fetch("/api/products")).json();
+      } catch {
+        useBackend = false;
+        const db = getLocalDB();
+        dealerInfo = db.dealer;
+        publicProducts = db.products.filter(p => p.status === "approved");
+      }
+      renderFilters();
+      renderStore();
+    }
+
+    function toggleCustomCity() {
+      const val = document.getElementById("sellCitySelect").value;
+      const grp = document.getElementById("customCityGroup");
+      const inp = document.getElementById("sellCustomCity");
+      if (val === "OTHER") {
+        grp.classList.remove("hidden");
+        inp.required = true;
+      } else {
+        grp.classList.add("hidden");
+        inp.required = false;
+        inp.value = "";
+      }
+    }
+
+    function resizePhoto(e, target) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxSize = target === "dealer" ? 200 : 600;
+          const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.75);
+          if (target === "dealer") {
+            uploadedDealerPhoto = dataUrl;
+            const prev = document.getElementById("dealerPhotoPreview");
+            if (prev) { prev.src = dataUrl; prev.style.display = "block"; }
+            const fallback = document.getElementById("dealerPhotoFallback");
+            if (fallback) fallback.style.display = "none";
+          } else {
+            uploadedProductImg = dataUrl;
+          }
+          showToast("Photo uploaded!");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function selectCityPill(city) {
+      activeCity = (activeCity === city) ? "" : city;
+      document.getElementById("searchLocation").value = activeCity;
+      document.getElementById("clearCityBtn").classList.toggle("hidden", !activeCity);
+      renderFilters();
+      renderStore();
+    }
+
+    function onCityInput() {
+      const val = document.getElementById("searchLocation").value.trim();
+      activeCity = "";
+      document.getElementById("clearCityBtn").classList.toggle("hidden", !val);
+      renderFilters();
+      renderStore();
+    }
+
+    function clearCityFilter() {
+      activeCity = "";
+      document.getElementById("searchLocation").value = "";
+      document.getElementById("clearCityBtn").classList.add("hidden");
+      renderFilters();
+      renderStore();
+    }
+
+    function renderFilters() {
+      const dynamicCities = publicProducts.map(p => titleCity(p.city));
+      const cities = [...new Set([...FEATURED_CITIES, ...dynamicCities])];
+
+      document.getElementById("locationPills").innerHTML = cities.map(c =>
+        `<button class="pill ${c===activeCity?"active":""}" onclick="selectCityPill('${esc(c)}')">📍 ${esc(c)}</button>`
+      ).join("");
+
+      document.getElementById("categoryPills").innerHTML = CATEGORIES.map(cat =>
+        `<button class="pill ${cat===activeCat?"active":""}" onclick="activeCat='${cat}';renderFilters();renderStore()">${cat}</button>`
+      ).join("");
+    }
+
+    function renderStore() {
+      const qItem = document.getElementById("searchItem").value.trim().toLowerCase();
+      const qLoc = document.getElementById("searchLocation").value.trim().toLowerCase();
+
+      const filtered = publicProducts.filter(p => {
+        const city = titleCity(p.city);
+        const matchCityPill = !activeCity || city === activeCity;
+        const matchCat = activeCat === "All" || p.category === activeCat;
+        const matchItem = !qItem || p.title.toLowerCase().includes(qItem) || p.category.toLowerCase().includes(qItem);
+        const matchLoc = !qLoc || city.toLowerCase().includes(qLoc);
+        return matchCityPill && matchCat && matchItem && matchLoc;
+      });
+
+      const container = document.getElementById("locationBlocks");
+      if (!filtered.length) {
+        container.innerHTML = `<div class="location-block" style="text-align:center;padding:40px;color:var(--muted);">No items found matching your city or search. Clear the city box to see all available locations.</div>`;
+        return;
+      }
+
+      const groups = {};
+      filtered.forEach(p => {
+        const c = titleCity(p.city);
+        if (!groups[c]) groups[c] = [];
+        groups[c].push(p);
+      });
+
+      container.innerHTML = Object.entries(groups).map(([city, items]) => `
+        <div class="location-block">
+          <div class="location-header">
+            <div class="location-title">📍 Products Available in ${esc(city)}</div>
+            <div class="location-count">${items.length} ${items.length === 1 ? "Item" : "Items"}</div>
+          </div>
+          <div class="grid">
+            ${items.map(p => {
+              const img = p.image || "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80";
+              const hasDisc = Number(p.discountPercent) > 0;
+              return `
+                <div class="card">
+                  <div class="card-img-wrap">
+                    <img class="card-img" src="${esc(img)}" alt="${esc(p.title)}" />
+                    ${hasDisc ? `<span class="badge-discount">${p.discountPercent}% OFF</span>` : ""}
+                  </div>
+                  <div class="card-body">
+                    <div>
+                      <div class="card-price-row">
+                        <span class="card-price">${inr(p.finalPrice)}</span>
+                        ${hasDisc ? `<span class="card-old-price">${inr(p.decidedValue)}</span>` : ""}
+                      </div>
+                      <div class="card-title">${esc(p.title)}</div>
+                    </div>
+                    <button class="btn btn-primary" onclick="openBuyModal('${p.id}')">Buy / Contact Dealer</button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderDealerCard(product) {
+      const initials = (dealerInfo.name || "A").split(" ").map(x => x[0]).slice(0,2).join("").toUpperCase();
+      const avatar = dealerInfo.photo
+        ? `<img src="${esc(dealerInfo.photo)}" class="dealer-mini-photo" alt="Dealer" />`
+        : `<div class="dealer-mini-photo">${esc(initials)}</div>`;
+
+      const waMsg = product
+        ? `Hello ${dealerInfo.name}, I want to buy "${product.title}" (${inr(product.finalPrice)}) in ${product.city} listed on OLZO.`
+        : `Hello ${dealerInfo.name}, I want to enquire on OLZO.`;
+      const waNum = String(dealerInfo.whatsapp || "").replace(/\D/g, "");
+      const tel = String(dealerInfo.phone || "").replace(/[^\d+]/g, "");
+
+      document.getElementById("dealerBox").innerHTML = `
+        <div class="dealer-top">
+          ${avatar}
+          <div>
+            <div style="font-size:11px;font-weight:800;color:var(--primary-dark);text-transform:uppercase;">Authorized Dealer</div>
+            <div style="font-size:17px;font-weight:900;color:var(--dark);">${esc(dealerInfo.name)}</div>
+            <div style="font-size:12px;color:var(--text);">📞 ${esc(dealerInfo.phone)}</div>
+            <div style="font-size:12px;color:var(--text);">✉️ ${esc(dealerInfo.email)}</div>
+          </div>
+        </div>
+        <div class="dealer-links">
+          <a class="btn btn-call" href="tel:${esc(tel)}">📞 Call Now</a>
+          <a class="btn btn-wa" target="_blank" href="https://wa.me/${esc(waNum)}?text=${encodeURIComponent(waMsg)}">💬 WhatsApp Direct</a>
+          <a class="btn btn-mail" href="mailto:${esc(dealerInfo.email)}?subject=${encodeURIComponent("OLZO Product Enquiry")}">✉️ Email via Gmail</a>
+        </div>
+      `;
+    }
+
+    function openDealerOnlyModal() {
+      document.getElementById("buyProductSummary").classList.add("hidden");
+      document.getElementById("buyForm").classList.add("hidden");
+      renderDealerCard(null);
+      openModal("buyModal");
+    }
+
+    function openBuyModal(id) {
+      const p = publicProducts.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("buyProductId").value = p.id;
+      const sum = document.getElementById("buyProductSummary");
+      sum.classList.remove("hidden");
+      sum.innerHTML = `
+        <div style="font-weight:800;font-size:15px;">${esc(p.title)}</div>
+        <div style="font-size:12px;color:var(--muted);margin:3px 0;">📍 ${esc(p.city)} • ${esc(p.condition)}</div>
+        <div style="font-weight:900;color:var(--primary-dark);font-size:17px;">${inr(p.finalPrice)}
+          ${p.discountPercent > 0 ? `<span style="font-size:12px;color:var(--danger);">(${p.discountPercent}% OFF)</span>` : ""}
+        </div>
+      `;
+      document.getElementById("buyForm").classList.remove("hidden");
+      renderDealerCard(p);
+      openModal("buyModal");
+    }
+
+    async function submitProduct(e) {
+      e.preventDefault();
+      const cityChoice = document.getElementById("sellCitySelect").value;
+      const chosenCity = cityChoice === "OTHER"
+        ? document.getElementById("sellCustomCity").value.trim()
+        : cityChoice;
+
+      if (!chosenCity) return showToast("Please enter your city name.");
+
+      const payload = {
+        title: document.getElementById("sellTitle").value.trim(),
+        category: document.getElementById("sellCategory").value,
+        condition: document.getElementById("sellCondition").value,
+        city: titleCity(chosenCity),
+        image: uploadedProductImg || document.getElementById("sellImage").value.trim(),
+        desc: document.getElementById("sellDesc").value.trim(),
+        sellerMinPrice: Number(document.getElementById("sellMinPrice").value),
+        sellerName: document.getElementById("sellerName").value.trim(),
+        sellerPhone: document.getElementById("sellerPhone").value.trim()
+      };
+      if (useBackend) {
+        await fetch("/api/products", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload) });
+      } else {
+        const db = getLocalDB();
+        db.products.unshift({ id:"p_"+Date.now(), ...payload, decidedValue:null, discountPercent:0, finalPrice:null, status:"pending" });
+        saveLocalDB(db);
+      }
+      uploadedProductImg = "";
+      document.getElementById("sellForm").reset();
+      toggleCustomCity();
+      closeModal("sellModal");
+      showToast("Submitted! Will go live once Dealer approves & sets price.");
+    }
+
+    async function submitInquiry(e) {
+      e.preventDefault();
+      const payload = {
+        productId: document.getElementById("buyProductId").value,
+        buyerName: document.getElementById("buyerName").value.trim(),
+        buyerPhone: document.getElementById("buyerPhone").value.trim(),
+        message: document.getElementById("buyerMsg").value.trim()
+      };
+      if (useBackend) {
+        await fetch("/api/leads", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload) });
+      } else {
+        const db = getLocalDB();
+        db.leads.unshift({ id:"l_"+Date.now(), ...payload });
+        saveLocalDB(db);
+      }
+      document.getElementById("buyForm").reset();
+      closeModal("buyModal");
+      showToast("Request sent to Dealer!");
+    }
+
+    function openDealerAuth() {
+      if (adminToken) { loadAdmin(); switchView("admin"); return; }
+      document.getElementById("step1Box").classList.remove("hidden");
+      document.getElementById("step2Box").classList.add("hidden");
+      document.getElementById("otpEntryBox").classList.add("hidden");
+      document.getElementById("demoOtpAlert").classList.add("hidden");
+      openModal("authModal");
+    }
+
+    async function sendDealerOtp() {
+      const phone = document.getElementById("authPhone").value.trim();
+      if (useBackend) {
+        const res = await fetch("/api/admin/send-otp", {
+          method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ phone })
+        });
+        const data = await res.json();
+        if (!res.ok) return showToast(data.error || "Invalid phone number");
+        document.getElementById("otpEntryBox").classList.remove("hidden");
+        if (data.demoOtp) {
+          const box = document.getElementById("demoOtpAlert");
+          box.textContent = "Test OTP (No SMS key set): " + data.demoOtp;
+          box.classList.remove("hidden");
+        }
+        showToast(data.message);
+      } else {
+        const db = getLocalDB();
+        if (!digits10(phone) || digits10(phone) !== digits10(db.dealer.phone)) {
+          return showToast("Contact no. must match Dealer no. (" + db.dealer.phone + ")");
+        }
+        localOtpCode = String(Math.floor(100000 + Math.random() * 900000));
+        document.getElementById("otpEntryBox").classList.remove("hidden");
+        const box = document.getElementById("demoOtpAlert");
+        box.textContent = "Local Demo OTP: " + localOtpCode;
+        box.classList.remove("hidden");
+      }
+    }
+
+    function goToStep2() {
+      const enteredOtp = document.getElementById("authOtp").value.trim();
+      if (enteredOtp.length !== 6) return showToast("Enter 6-digit OTP");
+      if (!useBackend && enteredOtp !== localOtpCode) return showToast("Incorrect OTP");
+      document.getElementById("step1Box").classList.add("hidden");
+      document.getElementById("step2Box").classList.remove("hidden");
+    }
+
+    async function verifyFull2FA() {
+      const phone = document.getElementById("authPhone").value.trim();
+      const otp = document.getElementById("authOtp").value.trim();
+      const pin = document.getElementById("authPin").value.trim();
+
+      if (useBackend) {
+        const res = await fetch("/api/admin/verify-2fa", {
+          method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ phone, otp, pin })
+        });
+        const data = await res.json();
+        if (!res.ok) return showToast(data.error || "Verification failed");
+        adminToken = data.token;
+      } else {
+        const db = getLocalDB();
+        if (otp !== localOtpCode || pin !== db.dealer.pin) return showToast("Wrong OTP or PIN");
+        adminToken = "local_ok";
+      }
+
+      document.getElementById("authPin").value = "";
+      closeModal("authModal");
+      await loadAdmin();
+      switchView("admin");
+      showToast("2-Step Verification Complete! Full Access Granted.");
+    }
+
+    function switchView(v) {
+      document.getElementById("storeView").classList.toggle("hidden", v !== "store");
+      document.getElementById("adminView").classList.toggle("hidden", v !== "admin");
+      if (v === "store") initApp();
+    }
+
+    async function loadAdmin() {
+      if (useBackend) {
+        adminDB = await (await fetch("/api/admin/data", { headers: { "x-admin-token": adminToken } })).json();
+      } else {
+        adminDB = getLocalDB();
+      }
+      renderAdmin();
+    }
+
+    function setAdminTab(t) {
+      activeAdminTab = t;
+      document.querySelectorAll(".admin-tab").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + t).classList.add("active");
+      renderAdmin();
+    }
+
+    function previewPrice(id, minP) {
+      const v = Number(document.getElementById("val_"+id).value || 0);
+      const d = Number(document.getElementById("disc_"+id).value || 0);
+      const f = Math.round(v * (1 - d/100));
+      document.getElementById("prev_"+id).innerHTML = `Final: <strong>${inr(f)}</strong> • Margin: <strong>${inr(f - minP)}</strong>`;
+    }
+
+    async function approveItem(id) {
+      const decidedValue = Number(document.getElementById("val_"+id).value);
+      const discountPercent = Number(document.getElementById("disc_"+id).value || 0);
+      if (decidedValue <= 0 || discountPercent < 0 || discountPercent >= 100) return showToast("Invalid price/discount");
+
+      if (useBackend) {
+        await fetch(`/api/admin/products/${id}`, {
+          method:"PATCH", headers:{"Content-Type":"application/json","x-admin-token":adminToken},
+          body: JSON.stringify({ decidedValue, discountPercent, status:"approved" })
+        });
+      } else {
+        const db = getLocalDB();
+        const p = db.products.find(x => x.id === id);
+        p.decidedValue = decidedValue; p.discountPercent = discountPercent;
+        p.finalPrice = Math.round(decidedValue * (1 - discountPercent/100)); p.status = "approved";
+        saveLocalDB(db);
+      }
+      showToast("Product Approved & Live!");
+      loadAdmin();
+    }
+
+    async function changeStatus(id, status) {
+      if (useBackend) {
+        await fetch(`/api/admin/products/${id}`, {
+          method:"PATCH", headers:{"Content-Type":"application/json","x-admin-token":adminToken},
+          body: JSON.stringify({ status })
+        });
+      } else {
+        const db = getLocalDB();
+        db.products.find(x => x.id === id).status = status;
+        saveLocalDB(db);
+      }
+      loadAdmin();
+    }
+
+    async function deleteItem(id) {
+      if (useBackend) {
+        await fetch(`/api/admin/products/${id}`, { method:"DELETE", headers:{"x-admin-token":adminToken} });
+      } else {
+        const db = getLocalDB();
+        db.products = db.products.filter(x => x.id !== id);
+        saveLocalDB(db);
+      }
+      loadAdmin();
+    }
+
+    async function saveProfile(e) {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById("d_name").value.trim(),
+        phone: document.getElementById("d_phone").value.trim(),
+        whatsapp: document.getElementById("d_wa").value.trim(),
+        email: document.getElementById("d_email").value.trim(),
+        city: titleCity(document.getElementById("d_city").value),
+        photo: uploadedDealerPhoto || adminDB.dealer.photo,
+        pin: document.getElementById("d_pin").value.trim()
+      };
+      if (useBackend) {
+        await fetch("/api/admin/dealer", {
+          method:"PUT", headers:{"Content-Type":"application/json","x-admin-token":adminToken},
+          body: JSON.stringify(payload)
+        });
+      } else {
+        const db = getLocalDB();
+        db.dealer = { ...db.dealer, ...payload, pin: payload.pin || db.dealer.pin };
+        saveLocalDB(db);
+      }
+      uploadedDealerPhoto = "";
+      dealerInfo = payload;
+      showToast("Dealer profile & mini photo saved!");
+      loadAdmin();
+    }
+
+    function renderAdmin() {
+      const { products, leads, dealer } = adminDB;
+      const pending = products.filter(p => p.status === "pending");
+      const live = products.filter(p => p.status !== "pending");
+
+      document.getElementById("adminStats").innerHTML = `
+        <div class="stat-card"><div style="font-size:12px;color:var(--muted);">Pending</div><div style="font-size:24px;font-weight:900;color:#d97706;">${pending.length}</div></div>
+        <div class="stat-card"><div style="font-size:12px;color:var(--muted);">Live</div><div style="font-size:24px;font-weight:900;color:var(--primary);">${products.filter(p=>p.status==="approved").length}</div></div>
+        <div class="stat-card"><div style="font-size:12px;color:var(--muted);">Sold</div><div style="font-size:24px;font-weight:900;">${products.filter(p=>p.status==="sold").length}</div></div>
+        <div class="stat-card"><div style="font-size:12px;color:var(--muted);">Leads</div><div style="font-size:24px;font-weight:900;color:#4f46e5;">${leads.length}</div></div>
+      `;
+
+      const box = document.getElementById("adminContent");
+      if (activeAdminTab === "pending") {
+        box.innerHTML = pending.length ? pending.map(p => `
+          <div class="admin-item">
+            <div style="flex:1;min-width:240px;">
+              <strong>${esc(p.title)}</strong> <span style="font-size:12px;color:var(--muted);">(${esc(p.city)})</span>
+              <p style="font-size:13px;margin:6px 0;">${esc(p.desc)}</p>
+              <div style="font-size:12px;background:#f8fafc;padding:8px;border-radius:8px;border:1px solid var(--border);">
+                Seller: <strong>${esc(p.sellerName)}</strong> (${esc(p.sellerPhone)}) • Min Price: <strong style="color:var(--danger);">${inr(p.sellerMinPrice)}</strong>
+              </div>
+            </div>
+            <div style="width:260px;background:#f0fdfa;padding:12px;border-radius:12px;border:1px solid #99f6e4;">
+              <label class="form-label">Decided Value (₹)</label>
+              <input id="val_${p.id}" type="number" class="form-control" value="${Math.round(p.sellerMinPrice*1.2)}" oninput="previewPrice('${p.id}',${p.sellerMinPrice})" style="margin-bottom:8px;" />
+              <label class="form-label">Discount (%)</label>
+              <input id="disc_${p.id}" type="number" class="form-control" value="10" oninput="previewPrice('${p.id}',${p.sellerMinPrice})" style="margin-bottom:8px;" />
+              <div id="prev_${p.id}" style="font-size:12px;margin-bottom:8px;"></div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-primary" onclick="approveItem('${p.id}')">Approve &amp; Live</button>
+                <button class="btn" style="background:#ffe4e6;color:#be123c;" onclick="deleteItem('${p.id}')">Reject</button>
+              </div>
+            </div>
+          </div>
+        `).join("") : `<div class="admin-item">No pending items.</div>`;
+        pending.forEach(p => previewPrice(p.id, p.sellerMinPrice));
+      } else if (activeAdminTab === "live") {
+        box.innerHTML = live.map(p => `
+          <div class="admin-item" style="align-items:center;">
+            <div style="font-size:13px;">
+              <strong>${esc(p.title)}</strong> [${esc(p.city)}] — <strong>${p.status.toUpperCase()}</strong><br/>
+              Listed: <strong>${inr(p.finalPrice)}</strong> (${p.discountPercent}% OFF) • Seller: ${esc(p.sellerName)} (${esc(p.sellerPhone)})
+            </div>
+            <div style="display:flex;gap:6px;">
+              ${p.status==="approved" ? `<button class="btn btn-admin" onclick="changeStatus('${p.id}','sold')">Mark Sold</button>` : `<button class="btn btn-dealer" onclick="changeStatus('${p.id}','approved')">Re-List</button>`}
+              <button class="btn" style="background:#fef3c7;" onclick="changeStatus('${p.id}','pending')">Edit Price</button>
+              <button class="btn" style="background:#ffe4e6;color:#be123c;" onclick="deleteItem('${p.id}')">Delete</button>
+            </div>
+          </div>
+        `).join("") || `<div class="admin-item">No live items.</div>`;
+      } else if (activeAdminTab === "leads") {
+        box.innerHTML = leads.map(l => {
+          const p = products.find(x => x.id === l.productId);
+          return `
+            <div class="admin-item">
+              <div><strong>${esc(l.buyerName)}</strong> — ${esc(l.buyerPhone)}<div style="font-size:12px;color:var(--muted);">${esc(l.message)}</div></div>
+              ${p ? `<div style="font-size:12px;">Item: <strong>${esc(p.title)}</strong> (${inr(p.finalPrice)})<br/>Seller: ${esc(p.sellerName)} (${esc(p.sellerPhone)})</div>` : ""}
+            </div>
+          `;
+        }).join("") || `<div class="admin-item">No buyer inquiries yet.</div>`;
+      } else if (activeAdminTab === "settings") {
+        const initials = (dealer.name || "A").split(" ").map(x => x[0]).slice(0,2).join("").toUpperCase();
+        box.innerHTML = `
+          <form onsubmit="saveProfile(event)" class="admin-item" style="flex-direction:column;max-width:500px;">
+            <h3>Dealer Profile &amp; Mini Photo</h3>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <img id="dealerPhotoPreview" src="${esc(dealer.photo || "")}" class="dealer-mini-photo" style="display:${dealer.photo?'block':'none'};" alt="Mini" />
+              <div id="dealerPhotoFallback" class="dealer-mini-photo" style="display:${dealer.photo?'none':'flex'};">${esc(initials)}</div>
+              <div style="flex:1;">
+                <label class="form-label">Upload Mini Size Photo</label>
+                <input type="file" accept="image/*" class="form-control" onchange="resizePhoto(event, 'dealer')" />
+              </div>
+            </div>
+            <div class="form-group"><label class="form-label">Dealer Name</label><input id="d_name" class="form-control" value="${esc(dealer.name)}" required /></div>
+            <div class="form-group"><label class="form-label">Registered Contact No. (Used for OTP)</label><input id="d_phone" class="form-control" value="${esc(dealer.phone)}" required /></div>
+            <div class="form-group"><label class="form-label">WhatsApp No. (Digits with country code, e.g. 919876543210)</label><input id="d_wa" class="form-control" value="${esc(dealer.whatsapp)}" required /></div>
+            <div class="form-group"><label class="form-label">Gmail Address</label><input id="d_email" class="form-control" value="${esc(dealer.email)}" required /></div>
+            <div class="form-group"><label class="form-label">Base City</label><input id="d_city" class="form-control" value="${esc(dealer.city)}" required /></div>
+            <div class="form-group"><label class="form-label">New PIN (leave empty to keep same)</label><input id="d_pin" type="password" class="form-control" placeholder="New PIN" /></div>
+            <button type="submit" class="btn btn-primary">Save Dealer Details</button>
+          </form>
+        `;
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
